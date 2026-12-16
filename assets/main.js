@@ -47,6 +47,44 @@
     }, 3000);
   }
 
+  /* stats: count up once the band comes into view */
+  var statsEl = document.querySelector(".stats");
+  if (statsEl) {
+    var counters = Array.prototype.slice.call(statsEl.querySelectorAll("[data-count]"));
+    var runCounters = function () {
+      counters.forEach(function (el) {
+        var raw = el.getAttribute("data-count");
+        var target = parseFloat(raw);
+        var suffix = el.getAttribute("data-suffix") || "";
+        var decimals = raw.indexOf(".") > -1 ? 1 : 0;
+        var label = function (value) { return value.toFixed(decimals) + suffix; };
+        if (reduceMotion) { el.textContent = label(target); return; }
+        var started = null;
+        var tick = function (now) {
+          if (started === null) started = now;
+          var progress = Math.min(1, (now - started) / 1100);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = label(target * eased);
+          if (progress < 1) window.requestAnimationFrame(tick);
+          else el.textContent = label(target);
+        };
+        el.textContent = label(0);
+        window.requestAnimationFrame(tick);
+      });
+    };
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      var statsIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCounters();
+            statsIO.disconnect();
+          }
+        });
+      }, { threshold: 0.15 });
+      statsIO.observe(statsEl);
+    }
+  }
+
   /* skills: stagger the chips in and let a soft glow follow the pointer */
   var skillSection = document.getElementById("skills");
   if (skillSection) {
