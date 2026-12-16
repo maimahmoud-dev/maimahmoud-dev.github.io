@@ -60,6 +60,18 @@ section h2{animation:slideIn .8s ease both}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee span{background:#161d27;border:1px solid #26313f;color:#3ddc97;border-radius:30px;padding:8px 22px;font-weight:bold;white-space:nowrap}
 @keyframes scrollStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+body{background:linear-gradient(135deg,#0b1026,#10243e 45%,#0d2b2e);background-size:220% 220%;animation:bgMove 14s ease infinite}
+@keyframes bgMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+h1 span{background:linear-gradient(90deg,#3ddc97,#38bdf8,#f2c14e,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{border-color:#f2c14e;color:#f2c14e;background:rgba(242,193,78,.1)}
+.btn{background:linear-gradient(90deg,#3ddc97,#38bdf8)}
+.btn.ghost{background:transparent;color:#f2c14e;border-color:#f2c14e}
+.card:nth-child(1){border-top:4px solid #3ddc97}.card:nth-child(2){border-top:4px solid #38bdf8}.card:nth-child(3){border-top:4px solid #f2c14e}.card:nth-child(4){border-top:4px solid #fb7185}.card:nth-child(5){border-top:4px solid #a78bfa}.card:nth-child(6){border-top:4px solid #34d399}
+.marquee span:nth-child(4n+1){color:#3ddc97;border-color:#3ddc97}.marquee span:nth-child(4n+2){color:#38bdf8;border-color:#38bdf8}.marquee span:nth-child(4n+3){color:#f2c14e;border-color:#f2c14e}.marquee span:nth-child(4n){color:#fb7185;border-color:#fb7185}
+h2 span{color:#f2c14e}
+.when{color:#38bdf8}
+a{color:#38bdf8}
 @media(max-width:600px){h1{font-size:36px}.role{font-size:18px}}
 </style>
 </head>
