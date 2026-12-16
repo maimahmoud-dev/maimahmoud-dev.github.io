@@ -54,6 +54,12 @@ section h2{animation:slideIn .8s ease both}
 .tag:hover{transform:scale(1.1);background:#3ddc97;color:#0d1117}
 .job{transition:transform .25s ease}
 .job:hover{transform:translateX(8px)}
+
+.marquee{overflow:hidden;border-top:1px solid #26313f;border-bottom:1px solid #26313f;padding:16px 0;margin-top:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;gap:14px;width:max-content;animation:scrollStrip 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{background:#161d27;border:1px solid #26313f;color:#3ddc97;border-radius:30px;padding:8px 22px;font-weight:bold;white-space:nowrap}
+@keyframes scrollStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){h1{font-size:36px}.role{font-size:18px}}
 </style>
 </head>
@@ -69,6 +75,8 @@ section h2{animation:slideIn .8s ease both}
 <a class="btn ghost" href="mailto:dev.mai.mahmoud@gmail.com">Contact Me</a>
 </div>
 </header>
+<div class="marquee"><div class="marquee-track"><span>WordPress</span><span>CS-Cart</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>WooCommerce</span><span>SEO</span><span>React.js</span><span>Node.js</span><span>WordPress</span><span>CS-Cart</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>WooCommerce</span><span>SEO</span><span>React.js</span><span>Node.js</span></div></div>
+
 
 <section>
 <h2>My <span>Skills</span></h2>
