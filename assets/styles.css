@@ -119,7 +119,6 @@ a { color: inherit; text-decoration: none; }
   border-radius: 0;
 }
 
-.brand-name { font-size: 0.95rem; }
 
 .nav {
   margin-left: auto;
@@ -1005,7 +1004,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 760px) {
-  .brand-name { display: none; }
   .brand-mark { width: 139px; height: 28px; }
   .nav { gap: 16px; font-size: 0.82rem; margin-left: auto; }
   .header-inner { gap: 12px; height: 62px; }
