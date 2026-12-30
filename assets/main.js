@@ -130,9 +130,10 @@
   /* rotating role line */
   var roleEl = document.getElementById("role");
   var roles = [
-    "a WordPress Developer",
+    "a Full Stack Web Developer",
+    "a React & Node.js Developer",
     "a CS-Cart Developer",
-    "an E-commerce Builder",
+    "a WordPress Developer",
     "a Programming Instructor"
   ];
   if (roleEl && !reduceMotion && roles.length > 1) {
