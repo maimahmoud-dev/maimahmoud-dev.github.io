@@ -602,10 +602,12 @@ a { color: inherit; text-decoration: none; }
 .media.cover span {
   position: relative;
   z-index: 1;
-  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-size: clamp(3.4rem, 7vw, 5rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
+  line-height: 1;
   color: rgba(255, 255, 255, 0.92);
+  text-align: center;
 }
 
 .project-body { padding-top: 18px; }
