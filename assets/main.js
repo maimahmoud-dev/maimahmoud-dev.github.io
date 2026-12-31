@@ -100,10 +100,19 @@
       var skillIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) entry.target.classList.add("in");
-          else entry.target.classList.remove("in");
         });
       }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
       Array.prototype.forEach.call(groups, function (group) { skillIO.observe(group); });
+      window.setTimeout(function () {
+        Array.prototype.forEach.call(groups, function (group) {
+          if (group.getBoundingClientRect().top < window.innerHeight * 1.2) group.classList.add("in");
+        });
+      }, 1000);
+      window.setTimeout(function () {
+        if (!skillSection.querySelector(".skill-group.in")) {
+          Array.prototype.forEach.call(groups, function (group) { group.classList.add("in"); });
+        }
+      }, 2500);
     } else {
       Array.prototype.forEach.call(groups, function (group) { group.classList.add("in"); });
     }
