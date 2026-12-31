@@ -537,3 +537,7 @@
   .case2 .header-inner { justify-content: space-between; }
   .badge { bottom: auto; top: 10px; left: 10px; }
 }
+
+/* v2.3: the Desktop / Mobile label sits above the shot, never over it */
+.badge { position: static; display: inline-block; margin: 0 0 8px; }
+@media (max-width: 860px) { .badge { top: auto; left: auto; } }
