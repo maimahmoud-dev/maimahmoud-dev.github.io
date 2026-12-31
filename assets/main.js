@@ -139,7 +139,7 @@
   /* rotating role line */
   var roleEl = document.getElementById("role");
   var roles = [
-    "a Full Stack Web Developer",
+    "a Full Stack Web Developer & Programming Instructor",
     "a React & Node.js Developer",
     "a CS-Cart Developer",
     "a WordPress Developer",
