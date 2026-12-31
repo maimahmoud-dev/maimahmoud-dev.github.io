@@ -86,26 +86,37 @@
     var next = viewer.querySelector(".v-btn[data-dir='next']");
     var current = 0;
 
-    var dots = slides.map(function (_, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", "Image " + (i + 1));
-      b.addEventListener("click", function () { go(i); });
-      dotsBox.appendChild(b);
-      return b;
-    });
+    var totalEl = viewer.querySelector(".v-count");
+    var active = slides.slice();
+    var dots = [];
+    function buildDots() {
+      dotsBox.innerHTML = "";
+      dots = active.map(function (_, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Image " + (i + 1));
+        b.addEventListener("click", function () { go(i); });
+        dotsBox.appendChild(b);
+        return b;
+      });
+    }
+    function setTotal() {
+      if (!totalEl) return;
+      totalEl.innerHTML = "<b>" + String(current + 1).padStart(2, "0") + "</b> / " + String(active.length).padStart(2, "0");
+    }
 
     function sync(i) {
-      current = Math.max(0, Math.min(slides.length - 1, i));
+      current = Math.max(0, Math.min(active.length - 1, i));
       dots.forEach(function (d, k) { d.classList.toggle("on", k === current); });
       if (count) count.textContent = String(current + 1).padStart(2, "0");
+      setTotal();
       if (prev) prev.disabled = current === 0;
-      if (next) next.disabled = current === slides.length - 1;
+      if (next) next.disabled = current === active.length - 1;
     }
 
     function go(i) {
-      var idx = Math.max(0, Math.min(slides.length - 1, i));
-      var s = slides[idx];
+      var idx = Math.max(0, Math.min(active.length - 1, i));
+      var s = active[idx];
       track.scrollTo({ left: s.offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" });
       sync(idx);
     }
@@ -130,6 +141,7 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
     });
 
+    buildDots();
     sync(0);
 
     /* gallery tabs: desktop / mobile */
@@ -138,6 +150,9 @@
       var all = slides;
       var applyKind = function (kind) {
         all.forEach(function (s) { s.style.display = (s.getAttribute("data-kind") === kind) ? "" : "none"; });
+        active = all.filter(function (s) { return s.getAttribute("data-kind") === kind; });
+        if (!active.length) active = all.slice();
+        buildDots();
         track.scrollTo({ left: 0, behavior: "auto" });
         sync(0);
       };
