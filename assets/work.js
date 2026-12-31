@@ -4,6 +4,25 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- reveal on scroll, once, only when JS is running ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    var revs = Array.prototype.slice.call(document.querySelectorAll(".case-hero-grid, .feature-grid, .rail-wrap, .next-grid, .spec-grid, .facts, .stats"));
+    if (revs.length) {
+      document.documentElement.classList.add("js");
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      revs.forEach(function (el) { el.classList.add("rev"); rio.observe(el); });
+      setTimeout(function () {
+        revs.forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
+        });
+      }, 800);
+    }
+  }
+
   /* ---------- scroll progress ---------- */
   var bar = document.querySelector(".scroll-progress");
   var onScrollBar = function () {

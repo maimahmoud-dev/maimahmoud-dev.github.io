@@ -550,3 +550,31 @@
 .shot-meta .sm-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:#1f7a5c;flex:none}
 .shot-meta .sm-note{margin:0;max-width:64ch;font-size:13px;line-height:1.55;color:inherit;opacity:.72}
 @media(max-width:600px){.shot-meta .sm-chip{font-size:10px;padding:5px 10px;letter-spacing:.1em}.shot-meta .sm-note{font-size:12.5px}}
+
+/* ---------- v2.4 motion: CSS only, no libraries, no extra requests ---------- */
+.shot-toggle{position:relative;isolation:isolate}
+.shot-toggle .seg-ind{position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;border-radius:999px;background:var(--mint);z-index:0;opacity:0;transform:translate3d(0,0,0);transition:transform .34s var(--ease),width .34s var(--ease),opacity .25s var(--ease)}
+.shot-toggle.has-ind .seg-ind{opacity:1}
+.shot-toggle.has-ind button{position:relative;z-index:1;background:transparent!important}
+.shot-toggle.has-ind button.on{color:#06231a}
+
+.shot-view.anim-ready{position:relative;overflow:hidden;transition:height .42s var(--ease)}
+.shot-view.anim-ready .pane{position:absolute;top:0;left:0;width:100%;display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(0,10px,0);transition:opacity .34s var(--ease),transform .5s var(--ease),visibility 0s linear .34s}
+.shot-view.anim-ready .pane.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+
+.v-prog{height:3px;margin-top:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.v-prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--accent-2),var(--mint));transition:transform .16s linear}
+.v-slide{transition:opacity .45s var(--ease),transform .5s var(--ease)}
+.v-slide:not(.is-active){opacity:.55}
+.v-slide.is-active{opacity:1}
+.v-count.tick b{display:inline-block;animation:ctick .34s var(--ease)}
+@keyframes ctick{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+
+.card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -30px rgba(8,9,11,.5)}
+.card:active{transform:translateY(-1px) scale(.995)}
+@media (hover:none){.card:hover{transform:none;box-shadow:none}.card:active{transform:scale(.985)}}
+@media (prefers-reduced-motion:reduce){
+  .shot-toggle .seg-ind,.shot-view.anim-ready,.shot-view.anim-ready .pane,.v-prog i,.v-slide,.card{transition:none!important;animation:none!important}
+  .v-slide:not(.is-active){opacity:1}
+}
