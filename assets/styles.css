@@ -1093,3 +1093,15 @@ a { color: inherit; text-decoration: none; }
   .co-row .media{order:2;grid-column:auto;margin:0}
   .co-row .project-body{order:3}
 }
+
+/* placeholder initials on screenshot-less cards */
+.media.cover {
+  display: grid;
+  place-items: center;
+}
+.media.cover span {
+  font-size: clamp(3.4rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
