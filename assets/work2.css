@@ -578,3 +578,16 @@
   .shot-toggle .seg-ind,.shot-view.anim-ready,.shot-view.anim-ready .pane,.v-prog i,.v-slide,.card{transition:none!important;animation:none!important}
   .v-slide:not(.is-active){opacity:1}
 }
+
+/* ---------- v2.5: compact Desktop/Mobile control, inline with its label ---------- */
+.shot-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.shot-toggle{width:auto;flex:0 0 auto;padding:3px;gap:2px;justify-self:start}
+.shot-toggle button{padding:6px 13px;font-size:.76rem;letter-spacing:.01em}
+.shot-label{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:inherit;opacity:.55;white-space:nowrap}
+@media(max-width:600px){
+  .shot-bar{gap:10px;margin-bottom:12px}
+  .shot-toggle{padding:2px}
+  .shot-toggle button{padding:5px 11px;font-size:.72rem}
+  .shot-label{font-size:.6rem;letter-spacing:.12em;opacity:.6}
+}
+@media(prefers-reduced-motion:reduce){.shot-toggle .seg-ind{transition:none!important}}

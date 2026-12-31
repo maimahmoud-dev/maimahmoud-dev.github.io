@@ -106,6 +106,10 @@
       });
     }
     place();
+    var shotLabel = document.querySelector("[data-shot-label]");
+    var setLabel = function (kind) {
+      if (shotLabel) shotLabel.textContent = (kind === "mobile" ? "Mobile \u00b7 390px" : "Desktop \u00b7 1440px");
+    };
 
     shotToggle.addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -120,6 +124,7 @@
         if (im && !im.complete) im.loading = "eager";
       });
       place();
+      setLabel(kind);
       if (animating) {
         var nh = paneHeight(shotView.querySelector(".pane.on"));
         if (nh) requestAnimationFrame(function () { shotView.style.height = nh + "px"; });
