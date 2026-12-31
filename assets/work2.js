@@ -124,7 +124,8 @@
     track.addEventListener("scroll", function () {
       var mid = track.scrollLeft + track.clientWidth / 2;
       var best = 0, dist = Infinity;
-      slides.forEach(function (s, i) {
+      active.forEach(function (s, i) {
+        if (!s.clientWidth) return;
         var c = s.offsetLeft - track.offsetLeft + s.clientWidth / 2;
         var d = Math.abs(c - mid);
         if (d < dist) { dist = d; best = i; }
