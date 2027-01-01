@@ -1250,6 +1250,26 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(340px 300px at var(--mx, 50%) var(--my, 0%), rgba(18, 169, 122, 0.2), transparent 72%);
 }
 
+/* ---------- skill chips: chip by chip, then group after group ---------- */
+
+.anim .skill-group li {
+  transform: translateY(22px) scale(0.97);
+  transition-duration: 0.55s, 0.55s, 0.22s, 0.22s, 0.22s, 0.22s, 0.22s;
+  transition-timing-function: var(--ease-soft), var(--ease-soft), ease, ease, ease, ease, ease;
+}
+
+.anim .skill-group.in li {
+  opacity: 1;
+  transform: none;
+  --d: calc(var(--gd, 0ms) + var(--i, 0) * 65ms);
+}
+
+/* groups that come into view together start in turn instead of at once */
+.skills > .skill-group:nth-child(2) { --gd: 110ms; }
+.skills > .skill-group:nth-child(3) { --gd: 220ms; }
+.skills > .skill-group:nth-child(4) { --gd: 220ms; }
+.skills > .skill-group:nth-child(5) { --gd: 220ms; }
+
 /* ---------- reduced motion: keep the fade, drop every movement ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1269,6 +1289,18 @@ a { color: inherit; text-decoration: none; }
   .anim .section-head .rule { transform: none; transition: none; }
   .anim .gh-card .media img,
   .anim .co-row .media img { scale: 1; }
+
+  /* chips still arrive one after another, just as a plain fade */
+  .anim .skill-group li {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.3s ease;
+    transition-delay: var(--d, 0ms);
+  }
+  .anim .skill-group.in li {
+    opacity: 1;
+    --d: calc(var(--gd, 0ms) + var(--i, 0) * 45ms);
+  }
 
   .gh-card::after { display: none; }
   #skills.touch-glow::after { opacity: 0; }
