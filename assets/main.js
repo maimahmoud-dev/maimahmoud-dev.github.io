@@ -158,3 +158,123 @@
     }, 2800);
   }
 })();
+/* ---------- motion layer (v3) ---------- */
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* let :active fire on touch for elements that are not links or buttons */
+  document.addEventListener("touchstart", function () {}, { passive: true });
+
+  /* grouped items arrive in sequence rather than all at once */
+  var groups = document.querySelectorAll(".gh-grid, .co-list, .timeline, .education");
+  Array.prototype.forEach.call(groups, function (group) {
+    Array.prototype.forEach.call(group.children, function (child, index) {
+      if (child.classList && child.classList.contains("reveal")) {
+        child.style.setProperty("--i", String(Math.min(index, 3)));
+      }
+    });
+  });
+
+  /* the nav marks the section you are reading */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var linkFor = {};
+    var sections = [];
+    navLinks.forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      var section = id ? document.getElementById(id) : null;
+      if (!section) return;
+      linkFor[id] = link;
+      sections.push(section);
+    });
+    if (sections.length) {
+      var current = null;
+      var navObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var link = linkFor[entry.target.id];
+            if (!link || link === current) return;
+            if (current) current.classList.remove("is-current");
+            link.classList.add("is-current");
+            current = link;
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      );
+      sections.forEach(function (section) { navObserver.observe(section); });
+    }
+  }
+
+  /* a soft light follows the pointer across a card */
+  if (finePointer && !reduce) {
+    Array.prototype.forEach.call(document.querySelectorAll(".gh-card"), function (card) {
+      var frame = 0;
+      var x = 0;
+      var y = 0;
+      card.addEventListener(
+        "pointermove",
+        function (event) {
+          var box = card.getBoundingClientRect();
+          x = event.clientX - box.left;
+          y = event.clientY - box.top;
+          if (frame) return;
+          frame = window.requestAnimationFrame(function () {
+            frame = 0;
+            card.style.setProperty("--mx", x + "px");
+            card.style.setProperty("--my", y + "px");
+          });
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  /* on a phone: tap the skills grid and a light blooms under the finger */
+  var skills = document.getElementById("skills");
+  if (skills && !reduce && !finePointer) {
+    var hideTimer = 0;
+    var startX = 0;
+    var startY = 0;
+    var spot = function (event) {
+      var box = skills.getBoundingClientRect();
+      skills.style.setProperty("--mx", event.clientX - box.left + "px");
+      skills.style.setProperty("--my", event.clientY - box.top + "px");
+    };
+    var dim = function (delay) {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        skills.classList.remove("touch-glow");
+      }, delay);
+    };
+    skills.addEventListener(
+      "pointerdown",
+      function (event) {
+        if (event.pointerType === "mouse") return;
+        startX = event.clientX;
+        startY = event.clientY;
+        spot(event);
+        window.clearTimeout(hideTimer);
+        skills.classList.add("touch-glow");
+      },
+      { passive: true }
+    );
+    skills.addEventListener(
+      "pointermove",
+      function (event) {
+        if (!skills.classList.contains("touch-glow")) return;
+        if (Math.abs(event.clientX - startX) > 14 || Math.abs(event.clientY - startY) > 14) {
+          dim(0); /* that was a scroll, not a tap */
+          return;
+        }
+        spot(event);
+      },
+      { passive: true }
+    );
+    skills.addEventListener("pointerup", function () { dim(700); }, { passive: true });
+    skills.addEventListener("pointercancel", function () { dim(0); }, { passive: true });
+  }
+})();
